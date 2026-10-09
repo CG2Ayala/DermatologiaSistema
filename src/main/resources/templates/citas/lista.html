@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de citas</title>
+</head>
+<body>
+    <div class="contenedor"></div>
+    <h1>Gestión de citas dermatológicas</h1>
+    <form th:action="@{/logout}" method="post">
+    <button type="submit">Cerrar sesión</button>
+</form>
+
+<a th:href="@{/citas/nueva}" class="boton">+ Nueva cita</a>
+    <table border="1">
+        <thead>
+            <th>Acciones</th>
+            <tr>
+                <th>ID</th>
+                <th>Paciente</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cita : ${citas}">
+
+                <td th:text="${cita.id}"></td>
+                <td th:text="${cita.paciente}"></td>
+                <td th:text="${cita.servicio}"></td>
+                <td th:text="${cita.fecha}"></td>
+                <td th:text="${cita.hora}"></td>
+                <td th:text="${cita.estado}"></td>
+                <td>
+    <a th:href="@{/citas/editar/{id}(id=${cita.id})}">
+        Editar
+    </a>
+
+    <form th:action="@{/citas/eliminar/{id}(id=${cita.id})}"
+          method="post"
+          style="display:inline">
+<button type="submit" class="eliminar">Eliminar</button>    </form>
+</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(citas)}">
+                <td colspan="6">Todavía no hay citas registradas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/}">Volver al inicio</a></p>
+</div>
+</body>
+</html>

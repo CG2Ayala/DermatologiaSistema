@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva cita</title>
+</head>
+<body>
+    <div class="contenedor"></div>
+    <h1>Registrar cita dermatológica</h1>
+
+    <form th:action="@{/citas/guardar}" th:object="${cita}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre del paciente:</label>
+        <input type="text" th:field="*{paciente}" required>
+        <br><br>
+
+        <label>Servicio:</label>
+        <select th:field="*{servicio}" required>
+            <option value="">Selecciona un servicio</option>
+            <option value="Limpieza facial">Limpieza facial</option>
+            <option value="Limpieza profunda">Limpieza profunda</option>
+            <option value="Consulta dermatológica">Consulta dermatológica</option>
+        </select>
+        <br><br>
+
+        <label>Fecha:</label>
+        <input type="date" th:field="*{fecha}" required>
+        <br><br>
+
+        <label>Hora:</label>
+        <input type="time" th:field="*{hora}" required>
+        <br><br>
+
+<button type="submit">Guardar cita</button>
+<a th:href="@{/citas}" class="boton secundario">Cancelar</a>    </form>
+
+    <p><a th:href="@{/citas}">Volver a las citas</a></p>
+    </div>
+</body>
+</html>

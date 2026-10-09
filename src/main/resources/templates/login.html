@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+</head>
+<body>
+    <div class="contenedor"></div>
+    <h1>Clínica Dermatológica</h1>
+    <h2>Iniciar sesión</h2>
+
+    <p th:if="${param.error}">
+        Usuario o contraseña incorrectos.
+    </p>
+
+    <p th:if="${param.logout}">
+        Has cerrado sesión correctamente.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+        <label>Usuario:</label>
+        <input type="text" name="username" required>
+        <br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" name="password" required>
+        <br><br>
+
+        <button type="submit">Ingresar</button>
+    </form>
+    </div>
+</body>
+</html>
