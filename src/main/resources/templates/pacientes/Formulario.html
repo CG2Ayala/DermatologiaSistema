@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paciente</title>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Registrar paciente</h1>
+
+    <form th:action="@{/pacientes/guardar}" th:object="${paciente}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nombre completo:</label>
+        <input type="text" th:field="*{nombre}" required>
+        <p class="error" th:if="${errores != null and errores.nombre != null}" th:text="${errores.nombre}"></p>
+
+        <label>Cédula:</label>
+        <input type="text" th:field="*{cedula}" maxlength="10" pattern="\d{10}" required>
+        <p class="error" th:if="${errores != null and errores.cedula != null}" th:text="${errores.cedula}"></p>
+
+        <label>Teléfono:</label>
+        <input type="text" th:field="*{telefono}" required>
+        <p class="error" th:if="${errores != null and errores.telefono != null}" th:text="${errores.telefono}"></p>
+
+        <label>Correo:</label>
+        <input type="email" th:field="*{correo}" required>
+        <p class="error" th:if="${errores != null and errores.correo != null}" th:text="${errores.correo}"></p>
+
+        <button type="submit">Guardar paciente</button>
+        <a th:href="@{/pacientes}" class="boton secundario">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

@@ -13,7 +13,13 @@ public class Cita {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String paciente;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "paciente_id")
+    private Paciente paciente;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "doctor_id")
+    private Doctor doctor;
     private String servicio;
     private LocalDate fecha;
     private LocalTime hora;
@@ -30,13 +36,10 @@ public class Cita {
         this.id = id;
     }
 
-    public String getPaciente() {
-        return paciente;
-    }
-
-    public void setPaciente(String paciente) {
-        this.paciente = paciente;
-    }
+    public Paciente getPaciente() { return paciente; }
+    public void setPaciente(Paciente paciente) { this.paciente = paciente; }
+    public Doctor getDoctor() { return doctor; }
+    public void setDoctor(Doctor doctor) { this.doctor = doctor; }
 
     public String getServicio() {
         return servicio;

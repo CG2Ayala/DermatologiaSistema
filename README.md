@@ -15,19 +15,28 @@ Aplicación web desarrollada con Spring Boot para administrar las citas de una c
 - Maven
 
 ## Funcionalidades
-- Inicio y cierre de sesión.
-- Acceso protegido mediante autenticación.
-- Registro de citas.
-- Consulta de citas.
-- Edición de citas existentes.
-- Eliminación de citas.
-- Almacenamiento de usuarios y citas en PostgreSQL.
-- Protección de contraseñas con BCrypt.
+- Inicio y cierre de sesión con Spring Security (contraseñas con BCrypt).
+- **Administración de pacientes** (CRUD) con validación en back-end:
+  - Cédula ecuatoriana (10 dígitos, provincia, dígito verificador módulo 10).
+  - Cédula única, teléfono y correo válidos.
+- **Gestión de citas** (CRUD) con relaciones entre tablas:
+  - Paciente seleccionado desde un dropdown.
+  - Dropdown dependiente Especialidad → Doctor (carga por `fetch` a `/api/especialidades/{id}/doctores`).
+- Datos de ejemplo de especialidades y doctores al primer arranque.
 
-## Requisitos
-- Java 21
-- PostgreSQL
-- Git
+## Modelo de datos
+- `pacientes` (id, nombre, cedula UNIQUE, telefono, correo)
+- `especialidades` (id, nombre)
+- `doctores` (id, nombre, especialidad_id → especialidades)
+- `citas` (id, paciente_id → pacientes, doctor_id → doctores, servicio, fecha, hora, estado)
+- `usuarios` (id, username, password, rol)
+
+## Demo
+- Video: https://www.loom.com/share/d8537530fc5c4b209a416d0ce024dda6
+- Aplicación desplegada: https://github.com/CG2Ayala/DermatologiaSistema
+
+## Autor
+Gabriel Gonzalez
 
 ## Instalación
 1. Clonar el repositorio.

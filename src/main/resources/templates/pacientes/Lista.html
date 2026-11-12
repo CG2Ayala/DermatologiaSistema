@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes</title>
+</head>
+<body>
+<div class="contenedor">
+    <h1>Pacientes</h1>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <a th:href="@{/pacientes/nuevo}" class="boton">+ Nuevo paciente</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th>Correo</th><th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${pacientes}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.cedula}"></td>
+                <td th:text="${p.telefono}"></td>
+                <td th:text="${p.correo}"></td>
+                <td>
+                    <a th:href="@{/pacientes/editar/{id}(id=${p.id})}">Editar</a>
+                    <form th:action="@{/pacientes/eliminar/{id}(id=${p.id})}" method="post" style="display:inline">
+                        <button type="submit" class="eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(pacientes)}">
+                <td colspan="6">Todavía no hay pacientes registrados.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p><a th:href="@{/citas}">Ir a citas</a> | <a th:href="@{/}">Inicio</a></p>
+</div>
+</body>
+</html>

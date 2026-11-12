@@ -1,20 +1,40 @@
-
 package com.clinica.citasdermatologicas.controller;
 
 import com.clinica.citasdermatologicas.model.Cita;
+import com.clinica.citasdermatologicas.service.CatalogoService;
 import com.clinica.citasdermatologicas.service.CitaService;
+import com.clinica.citasdermatologicas.service.PacienteService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/citas")
 public class CitaController {
 
     private final CitaService citaService;
+    private final PacienteService pacienteService;
+    private final CatalogoService catalogoService;
 
-    public CitaController(CitaService citaService) {
+    public CitaController(CitaService citaService, PacienteService pacienteService,
+                          CatalogoService catalogoService) {
         this.citaService = citaService;
+        this.pacienteService = pacienteService;
+        this.catalogoService = catalogoService;
+    }
+
+    private void cargarCombos(Model model, Cita cita) {
+        model.addAttribute("pacientes", pacienteService.listar());
+        model.addAttribute("especialidades", catalogoService.especialidades());
+        if (cita.getDoctor() != null && cita.getDoctor().getId() != null) {
+            catalogoService.buscarDoctor(cita.getDoctor().getId()).ifPresent(d -> {
+                model.addAttribute("especialidadSel", d.getEspecialidad().getId());
+                model.addAttribute("doctores",
+                        catalogoService.doctoresPorEspecialidad(d.getEspecialidad().getId()));
+            });
+        }
     }
 
     @GetMapping
@@ -22,40 +42,44 @@ public class CitaController {
         model.addAttribute("citas", citaService.listarCitas());
         return "citas/lista";
     }
+
     @GetMapping("/nueva")
-public String mostrarFormulario(Model model) {
-    model.addAttribute("cita", new Cita());
-    return "citas/formulario";
-}
+    public String mostrarFormulario(Model model) {
+        Cita cita = new Cita();
+        model.addAttribute("cita", cita);
+        cargarCombos(model, cita);
+        return "citas/formulario";
+    }
 
     @PostMapping("/guardar")
-    public String guardarCita(@ModelAttribute Cita cita) {
+    public String guardarCita(@ModelAttribute Cita cita, Model model) {
+        List<String> errores = citaService.validarCita(cita);
+        if (!errores.isEmpty()) {
+            model.addAttribute("errores", errores);
+            cargarCombos(model, cita);
+            return "citas/formulario";
+        }
         if (cita.getEstado() == null || cita.getEstado().isBlank()) {
             cita.setEstado("Pendiente");
         }
-
         citaService.guardarCita(cita);
         return "redirect:/citas";
     }
 
-    
-@GetMapping("/editar/{id}")
-public String mostrarFormularioEdicion(
-        @PathVariable Long id, Model model) {
-
-    Cita cita = citaService.buscarPorId(id).orElse(null);
-
-    if (cita == null) {
-        return "redirect:/citas";
+    @GetMapping("/editar/{id}")
+    public String mostrarFormularioEdicion(@PathVariable Long id, Model model) {
+        Cita cita = citaService.buscarPorId(id).orElse(null);
+        if (cita == null) {
+            return "redirect:/citas";
+        }
+        model.addAttribute("cita", cita);
+        cargarCombos(model, cita);
+        return "citas/formulario";
     }
 
-    model.addAttribute("cita", cita);
-    return "citas/formulario";
-}
-
-@PostMapping("/eliminar/{id}")
-public String eliminarCita(@PathVariable Long id) {
-    citaService.eliminarCita(id);
-    return "redirect:/citas";
-}
+    @PostMapping("/eliminar/{id}")
+    public String eliminarCita(@PathVariable Long id) {
+        citaService.eliminarCita(id);
+        return "redirect:/citas";
+    }
 }

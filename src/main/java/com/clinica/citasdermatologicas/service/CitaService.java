@@ -30,6 +30,15 @@ public class CitaService {
     return citaRepository.findById(id);
 }
 
+    public List<String> validarCita(Cita c) {
+        List<String> e = new java.util.ArrayList<>();
+        if (c.getPaciente() == null || c.getPaciente().getId() == null) e.add("Debes seleccionar un paciente.");
+        if (c.getDoctor() == null || c.getDoctor().getId() == null) e.add("Debes seleccionar un doctor.");
+        if (c.getFecha() == null || c.getFecha().isBefore(java.time.LocalDate.now())) e.add("La fecha no puede ser anterior a hoy.");
+        if (c.getHora() == null) e.add("La hora es obligatoria.");
+        return e;
+    }
+
 public void eliminarCita(Long id) {
     citaRepository.deleteById(id);
 }
