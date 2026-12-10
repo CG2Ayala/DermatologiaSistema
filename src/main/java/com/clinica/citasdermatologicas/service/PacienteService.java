@@ -77,4 +77,12 @@ public class PacienteService {
         }
         return (10 - (suma % 10)) % 10 == cedula.charAt(9) - '0';
     }
+
+        public List<Paciente> buscar(String q) {
+        if (q == null || q.isBlank()) return listar();
+        String t = q.trim().toLowerCase();
+        return pacienteRepository.findAll().stream()
+                .filter(p -> p.getNombre().toLowerCase().contains(t) || p.getCedula().contains(t))
+                .toList();
+    }
 }

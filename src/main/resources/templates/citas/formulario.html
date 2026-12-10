@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
     <h1>Registrar cita dermatológica</h1>
 
     <ul class="error" th:if="${errores != null}">
@@ -16,6 +17,8 @@
 
     <form th:action="@{/citas/guardar}" th:object="${cita}" method="post">
         <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{estado}">
+        <input type="hidden" th:field="*{tokenCalificacion}">
 
         <label>Paciente:</label>
         <select name="paciente.id" required>
@@ -43,18 +46,20 @@
         </select>
 
         <label>Servicio:</label>
-        <select th:field="*{servicio}" required>
+        <select name="servicio.id" required>
             <option value="">Selecciona un servicio</option>
-            <option value="Limpieza facial">Limpieza facial</option>
-            <option value="Limpieza profunda">Limpieza profunda</option>
-            <option value="Consulta dermatológica">Consulta dermatológica</option>
+            <option th:each="s : ${servicios}" th:value="${s.id}"
+                    th:text="${s.nombre + ' - $' + s.precio}"
+                    th:selected="${cita.servicio != null and cita.servicio.id == s.id}"></option>
         </select>
 
         <label>Fecha:</label>
         <input type="date" th:field="*{fecha}" required>
 
-        <label>Hora:</label>
-        <input type="time" th:field="*{hora}" required>
+        <label>Hora (solo se muestran los turnos libres del doctor):</label>
+        <select id="hora" name="hora" required th:attr="data-actual=${cita.hora}">
+            <option value="">Selecciona doctor y fecha</option>
+        </select>
 
         <button type="submit">Guardar cita</button>
         <a th:href="@{/citas}" class="boton secundario">Cancelar</a>
@@ -62,12 +67,40 @@
 </div>
 
 <script>
-    // Dropdown dependiente: al elegir la especialidad se cargan sus doctores
     const esp = document.getElementById('especialidad');
     const doc = document.getElementById('doctor');
+    const fecha = document.getElementById('fecha');
+    const hora = document.getElementById('hora');
+    const citaId = document.getElementById('id').value;
+
+    // No permitir fechas pasadas (usando la fecha local, no UTC)
+    fecha.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    // Hora: carga solo los turnos libres del doctor en la fecha elegida
+    async function cargarHoras(seleccionada) {
+        hora.innerHTML = '<option value="">Selecciona doctor y fecha</option>';
+        if (!doc.value || !fecha.value) return;
+        let url = '/api/doctores/' + doc.value + '/horas-libres?fecha=' + fecha.value;
+        if (citaId) url += '&citaId=' + citaId;
+        const horas = await (await fetch(url)).json();
+        if (horas.length === 0) {
+            hora.innerHTML = '<option value="">Sin horas libres ese día</option>';
+            return;
+        }
+        hora.innerHTML = '<option value="">Selecciona una hora</option>';
+        horas.forEach(h => {
+            const o = document.createElement('option');
+            o.value = h; o.textContent = h;
+            if (h === seleccionada) o.selected = true;
+            hora.appendChild(o);
+        });
+    }
+
+    // Dropdown dependiente: especialidad -> doctores
     esp.addEventListener('change', async () => {
         if (!esp.value) {
             doc.innerHTML = '<option value="">Primero selecciona una especialidad</option>';
+            cargarHoras();
             return;
         }
         doc.innerHTML = '<option value="">Selecciona un doctor</option>';
@@ -77,7 +110,13 @@
             o.value = d.id; o.textContent = d.nombre;
             doc.appendChild(o);
         });
+        cargarHoras();
     });
+
+    doc.addEventListener('change', () => cargarHoras());
+    fecha.addEventListener('change', () => cargarHoras());
+
+    cargarHoras(hora.dataset.actual);
 </script>
 </body>
 </html>

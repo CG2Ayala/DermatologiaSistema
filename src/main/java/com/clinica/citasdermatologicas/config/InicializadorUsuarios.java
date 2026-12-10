@@ -1,5 +1,4 @@
 package com.clinica.citasdermatologicas.config;
-
 import com.clinica.citasdermatologicas.model.Usuario;
 import com.clinica.citasdermatologicas.repository.UsuarioRepository;
 import org.springframework.boot.CommandLineRunner;

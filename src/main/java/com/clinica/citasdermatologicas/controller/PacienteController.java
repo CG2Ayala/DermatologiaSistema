@@ -21,8 +21,9 @@ public class PacienteController {
     }
 
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("pacientes", pacienteService.listar());
+    public String listar(@RequestParam(required = false) String q, Model model) {
+        model.addAttribute("pacientes", pacienteService.buscar(q));
+        model.addAttribute("q", q);
         return "pacientes/lista";
     }
 
@@ -59,4 +60,6 @@ public class PacienteController {
         }
         return "redirect:/pacientes";
     }
+
+    
 }

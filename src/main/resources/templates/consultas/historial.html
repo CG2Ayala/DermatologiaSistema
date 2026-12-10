@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial clínico</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Historial clínico</h1>
+    <p><b th:text="${paciente.nombre}"></b> · Cédula <span th:text="${paciente.cedula}"></span>
+       · Tel. <span th:text="${paciente.telefono}"></span></p>
+
+    <div class="consulta" th:each="c : ${consultas}">
+        <h3 th:text="${c.cita.fecha + ' ' + c.cita.hora + ' · ' + c.cita.servicio.nombre}"></h3>
+        <p class="meta">Atendió: <span th:text="${c.cita.doctor.nombre}"></span></p>
+        <p><b>Motivo:</b></p><p class="texto" th:text="${c.motivo}"></p>
+        <p><b>Diagnóstico:</b></p><p class="texto" th:text="${c.diagnostico}"></p>
+        <div th:if="${c.tratamiento != null}"><p><b>Tratamiento:</b></p><p class="texto" th:text="${c.tratamiento}"></p></div>
+        <div th:if="${c.receta != null}"><p><b>Receta:</b></p><p class="texto" th:text="${c.receta}"></p></div>
+        <a th:href="@{/consultas/cita/{id}(id=${c.cita.id})}">Editar consulta</a>
+    </div>
+
+    <p th:if="${#lists.isEmpty(consultas)}">Este paciente todavía no tiene consultas registradas.</p>
+    <p><a th:href="@{/pacientes}" class="boton secundario">Volver a pacientes</a></p>
+</div>
+</body>
+</html>

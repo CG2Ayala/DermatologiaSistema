@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificación</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Calificación del servicio</h1>
+
+    <div class="tarjeta">
+        <p><b>Paciente:</b> <span th:text="${cita.paciente.nombre}"></span></p>
+        <p><b>Doctor:</b> <span th:text="${cita.doctor.nombre}"></span></p>
+        <p><b>Servicio:</b> <span th:text="${cita.servicio.nombre}"></span></p>
+        <p><b>Fecha:</b> <span th:text="${cita.fecha + ' ' + cita.hora}"></span></p>
+    </div>
+
+    <div th:if="${calificacion != null}">
+        <h2>El paciente ya calificó</h2>
+        <p style="font-size:1.6em; color:#f5b301" th:text="${calificacion.puntaje} + ' ★ de 5'"></p>
+        <p class="texto" th:if="${calificacion.comentario != null}" th:text="${calificacion.comentario}"></p>
+    </div>
+
+    <div th:if="${calificacion == null}">
+        <h2>Enlace para el paciente</h2>
+        <p>Envíaselo por WhatsApp o correo, o ábrelo en una tablet para que lo califique ahora. Solo se puede usar una vez.</p>
+        <input type="text" id="url" th:value="${url}" readonly onclick="this.select()">
+        <button type="button"
+                onclick="navigator.clipboard.writeText(document.getElementById('url').value); this.textContent='¡Copiado!'">
+            Copiar enlace
+        </button>
+        <a th:href="${url}" target="_blank" class="boton secundario">Abrir</a>
+    </div>
+
+    <p><a th:href="@{/citas}" class="boton secundario">Volver a las citas</a></p>
+</div>
+</body>
+</html>

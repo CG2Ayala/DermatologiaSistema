@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+</head>
+<body>
+<div class="contenedor">
+    <h1 th:text="${status == 403} ? 'Acceso denegado' : (${status == 404} ? 'Página no encontrada' : 'Ocurrió un problema')">Error</h1>
+    <p th:if="${status == 403}">Tu usuario no tiene permiso para ver esta página.</p>
+    <p th:if="${status == 404}">La página que buscas no existe.</p>
+    <p th:if="${status != 403 and status != 404}">Algo salió mal en el servidor. Intenta de nuevo o vuelve al inicio.</p>
+    <a th:href="@{/}" class="boton">Volver al inicio</a>
+</div>
+</body>
+</html>

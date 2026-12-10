@@ -1,5 +1,7 @@
 package com.clinica.citasdermatologicas.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import com.clinica.citasdermatologicas.model.Cita;
 import com.clinica.citasdermatologicas.service.CatalogoService;
 import com.clinica.citasdermatologicas.service.CitaService;
@@ -26,6 +28,7 @@ public class CitaController {
     }
 
     private void cargarCombos(Model model, Cita cita) {
+        model.addAttribute("servicios", catalogoService.servicios());
         model.addAttribute("pacientes", pacienteService.listar());
         model.addAttribute("especialidades", catalogoService.especialidades());
         if (cita.getDoctor() != null && cita.getDoctor().getId() != null) {
@@ -38,9 +41,21 @@ public class CitaController {
     }
 
     @GetMapping
-    public String listarCitas(Model model) {
-        model.addAttribute("citas", citaService.listarCitas());
+    public String listarCitas(
+            @RequestParam(required = false) String estado,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,
+            Model model) {
+        model.addAttribute("citas", citaService.filtrar(estado, fecha));
+        model.addAttribute("estados", CitaService.ESTADOS);
+        model.addAttribute("estadoSel", estado);
+        model.addAttribute("fechaSel", fecha);
         return "citas/lista";
+    }
+
+    @PostMapping("/estado/{id}")
+    public String cambiarEstado(@PathVariable Long id, @RequestParam String estado) {
+        citaService.cambiarEstado(id, estado);
+        return "redirect:/citas";
     }
 
     @GetMapping("/nueva")

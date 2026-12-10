@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialidades</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Especialidades</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores.values()}" th:text="${e}"></li>
+    </ul>
+
+    <form th:action="@{/admin/especialidades/guardar}" th:object="${especialidad}" method="post" class="filtros">
+        <input type="hidden" th:field="*{id}">
+        <input type="text" th:field="*{nombre}" placeholder="Nombre de la especialidad" style="min-width:300px" required>
+        <button type="submit" th:text="${especialidad.id == null} ? 'Agregar' : 'Actualizar'">Agregar</button>
+        <a th:if="${especialidad.id != null}" th:href="@{/admin/especialidades}" class="boton secundario">Cancelar</a>
+    </form>
+
+    <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr></thead>
+        <tbody>
+            <tr th:each="e : ${lista}">
+                <td th:text="${e.id}"></td>
+                <td th:text="${e.nombre}"></td>
+                <td>
+                    <a th:href="@{/admin/especialidades(editar=${e.id})}">Editar</a>
+                    <form th:action="@{/admin/especialidades/eliminar/{id}(id=${e.id})}" method="post"
+                          style="display:inline" onsubmit="return confirm('¿Eliminar esta especialidad?')">
+                        <button type="submit" class="eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(lista)}"><td colspan="3">No hay especialidades.</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

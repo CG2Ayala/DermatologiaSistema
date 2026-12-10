@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="menu" class="menu">
+    <strong>🩺 Clínica Dermatológica</strong>
+    <a th:href="@{/}">Inicio</a>
+    <a th:href="@{/citas}">Citas</a>
+    <a th:href="@{/agenda}">Agenda</a>
+    <a th:href="@{/pacientes}">Pacientes</a>
+    <a th:if="${esAdmin}" th:href="@{/admin/doctores}">Doctores</a>
+    <a th:if="${esAdmin}" th:href="@{/admin/especialidades}">Especialidades</a>
+    <a th:if="${esAdmin}" th:href="@{/admin/servicios}">Servicios</a>
+    <a th:if="${esAdmin}" th:href="@{/admin/horarios}">Horarios</a>
+    <a th:if="${esAdmin}" th:href="@{/admin/usuarios}">Usuarios</a>
+    <a th:if="${esAdmin}" th:href="@{/reportes}">Reportes</a>
+    <span class="usuario" th:text="${usuarioActual}"></span>
+    <a th:href="@{/cuenta/password}">Mi cuenta</a>
+    <form th:action="@{/logout}" method="post" class="salir">
+        <button type="submit" class="secundario">Cerrar sesión</button>
+    </form>
+</nav>
+</body>
+</html>

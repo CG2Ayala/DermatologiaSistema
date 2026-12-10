@@ -67,3 +67,41 @@ label {
 }
 
 .error { color: #c0392b; margin: -8px 0 12px; font-size: 0.9em; }
+
+.menu { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 2px solid #e3eaef; }
+.menu a { color: #245b70; text-decoration: none; font-weight: bold; }
+.menu a:hover { text-decoration: underline; }
+.menu .salir { margin-left: auto; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+.filtros select, .filtros input { width: auto; margin: 0; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0 30px; }
+.tarjeta { background: #eef5f8; border-left: 5px solid #245b70; border-radius: 8px; padding: 16px; }
+.tarjeta span { font-size: 2em; font-weight: bold; color: #245b70; }
+.tarjeta p { margin: 4px 0 0; color: #555; }
+
+.badge, .badge-select { padding: 4px 10px; border-radius: 12px; font-size: 0.85em; font-weight: bold; border: none; width: auto; margin: 0; }
+.estado-Pendiente { background: #fff3cd; color: #856404; }
+.estado-Confirmada { background: #d1ecf1; color: #0c5460; }
+.estado-Atendida { background: #d4edda; color: #155724; }
+.estado-Cancelada { background: #f8d7da; color: #721c24; }
+
+.grilla th, .grilla td { text-align: center; font-size: 0.9em; }
+.grilla th:first-child, .grilla td:first-child { text-align: left; }
+.celda-horario { background: #eef5f8; border-radius: 6px; padding: 6px; }
+.libre { color: #999; font-size: 0.85em; text-decoration: none; }
+.libre:hover { color: #245b70; }
+.mini { padding: 2px 7px; font-size: 0.8em; }
+
+textarea { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #ccc; border-radius: 5px; margin: 6px 0 15px; font-family: inherit; }
+.consulta { background: #f8fafb; border-left: 5px solid #245b70; border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+.consulta h3 { margin: 0 0 4px; color: #245b70; }
+.consulta p { margin: 4px 0; }
+.meta { color: #666; font-size: 0.9em; }
+.texto { white-space: pre-wrap; }
+
+.menu { flex-wrap: wrap; }
+.menu .usuario { margin-left: auto; color: #666; font-size: 0.9em; }
+.menu .salir { margin-left: 0; }
+.ok { color: #155724; background: #d4edda; padding: 8px 12px; border-radius: 5px; }

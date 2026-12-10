@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Reportes de citas</h1>
+
+    <form th:action="@{/reportes}" method="get" class="filtros">
+        <label>Desde <input type="date" name="desde" th:value="${desde}" required></label>
+        <label>Hasta <input type="date" name="hasta" th:value="${hasta}" required></label>
+        <button type="submit">Generar</button>
+        <a th:href="@{/reportes/csv(desde=${desde},hasta=${hasta})}" class="boton secundario">Descargar CSV</a>
+    </form>
+
+    <div class="tarjetas">
+        <div class="tarjeta"><span th:text="${total}">0</span><p>Citas en el período</p></div>
+        <div class="tarjeta"><span th:text="${atendidas}">0</span><p>Atendidas</p></div>
+        <div class="tarjeta"><span th:text="${canceladas}">0</span><p>Canceladas</p></div>
+        <div class="tarjeta"><span th:text="'$' + ${#numbers.formatDecimal(ingresos, 1, 2)}">$0.00</span><p>Ingresos (atendidas)</p></div>
+        <div class="tarjeta">
+            <span th:text="${promedio != null} ? ${#numbers.formatDecimal(promedio, 1, 1)} + ' ★' : '—'">—</span>
+            <p>Satisfacción (<span th:text="${votos}">0</span> calificaciones)</p>
+        </div>
+    </div>
+
+    <h2>Por doctor</h2>
+    <table>
+        <thead><tr><th>Doctor</th><th>Citas</th><th>Atendidas</th><th>Ingresos</th><th>Satisfacción</th></tr></thead>
+        <tbody>
+            <tr th:each="f : ${porDoctor}">
+                <td th:text="${f.nombre}"></td>
+                <td th:text="${f.total}"></td>
+                <td th:text="${f.atendidas}"></td>
+                <td th:text="'$' + ${#numbers.formatDecimal(f.ingresos, 1, 2)}"></td>
+                <td th:text="${f.promedio != null} ? ${#numbers.formatDecimal(f.promedio, 1, 1)} + ' ★ (' + ${f.votos} + ')' : '—'"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(porDoctor)}"><td colspan="5">Sin citas en el período.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Por servicio</h2>
+    <table>
+        <thead><tr><th>Servicio</th><th>Citas</th><th>Atendidas</th><th>Ingresos</th><th>Satisfacción</th></tr></thead>
+        <tbody>
+            <tr th:each="f : ${porServicio}">
+                <td th:text="${f.nombre}"></td>
+                <td th:text="${f.total}"></td>
+                <td th:text="${f.atendidas}"></td>
+                <td th:text="'$' + ${#numbers.formatDecimal(f.ingresos, 1, 2)}"></td>
+                <td th:text="${f.promedio != null} ? ${#numbers.formatDecimal(f.promedio, 1, 1)} + ' ★ (' + ${f.votos} + ')' : '—'"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(porServicio)}"><td colspan="5">Sin citas en el período.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Comentarios recientes</h2>
+    <div class="consulta" th:each="c : ${comentarios}">
+        <h3 th:text="${c.puntaje} + ' ★ · ' + ${c.cita.doctor.nombre}"></h3>
+        <p class="meta" th:text="${c.cita.servicio.nombre} + ' · ' + ${c.cita.fecha}"></p>
+        <p class="texto" th:text="${c.comentario}"></p>
+    </div>
+    <p th:if="${#lists.isEmpty(comentarios)}">Todavía no hay comentarios en este período.</p>
+</div>
+</body>
+</html>

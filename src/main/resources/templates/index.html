@@ -1,15 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clínica Dermatológica</title>
 </head>
 <body>
-    <h1>Sistema de Gestión de Citas Dermatológicas</h1>
-    <p>Bienvenido al sistema.</p>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
 
-    <a th:href="@{/citas}">Gestionar citas</a>
+    <h1>Panel de administración</h1>
+
+    <div class="tarjetas">
+        <div class="tarjeta"><span th:text="${citasHoy}">0</span><p>Citas hoy</p></div>
+        <div class="tarjeta"><span th:text="${pendientes}">0</span><p>Pendientes</p></div>
+        <div class="tarjeta"><span th:text="${confirmadas}">0</span><p>Confirmadas</p></div>
+        <div class="tarjeta"><span th:text="${atendidas}">0</span><p>Atendidas</p></div>
+        <div class="tarjeta"><span th:text="${totalPacientes}">0</span><p>Pacientes</p></div>
+    </div>
+
+    <h2>Próximas citas</h2>
+    <table>
+        <thead>
+            <tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Doctor</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="c : ${proximas}">
+                <td th:text="${c.fecha}"></td>
+                <td th:text="${c.hora}"></td>
+                <td th:text="${c.paciente.nombre}"></td>
+                <td th:text="${c.doctor.nombre}"></td>
+                <td><span class="badge" th:classappend="'estado-' + ${c.estado}" th:text="${c.estado}"></span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(proximas)}">
+                <td colspan="5">No hay citas próximas.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        <a th:href="@{/citas/nueva}" class="boton">+ Nueva cita</a>
+        <a th:href="@{/pacientes/nuevo}" class="boton secundario">+ Nuevo paciente</a>
+    </p>
+</div>
 </body>
 </html>

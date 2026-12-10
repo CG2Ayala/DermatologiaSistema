@@ -3,18 +3,18 @@ package com.clinica.citasdermatologicas.model;
 
 import jakarta.persistence.*;
 
-@Entity
+@Entity //Representa una tabla en PostgreSQL
 @Table(name = "pacientes")
 public class Paciente {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id //PK
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //Se genera automaticamente
     private Long id;
 
-    @Column(nullable = false)
+    @Column(nullable = false) //No permite guardar valores nulos
     private String nombre;
 
-    @Column(nullable = false, unique = true, length = 10)
+    @Column(nullable = false, unique = true, length = 10) //UNIQUE
     private String cedula;
 
     @Column(nullable = false)

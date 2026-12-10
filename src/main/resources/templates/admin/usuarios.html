@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Usuarios del sistema</h1>
+    <p>ADMIN: acceso total · DOCTOR: citas, agenda e historia clínica · RECEPCIONISTA: pacientes, citas y agenda (sin datos clínicos).</p>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores.values()}" th:text="${e}"></li>
+    </ul>
+
+    <form th:action="@{/admin/usuarios/guardar}" method="post" class="filtros">
+        <input type="text" name="username" placeholder="Usuario" th:value="${usernameVal}" required>
+        <input type="password" name="password" placeholder="Contraseña (mín. 8, letras y números)" style="min-width:260px" required>
+        <select name="rol" required>
+            <option value="">Rol</option>
+            <option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r == rolSel}"></option>
+        </select>
+        <button type="submit">Crear usuario</button>
+    </form>
+
+    <table>
+        <thead><tr><th>ID</th><th>Usuario</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.username}"></td>
+                <td th:text="${u.rol}"></td>
+                <td>
+                    <form th:if="${u.username != usuarioActual}"
+                          th:action="@{/admin/usuarios/eliminar/{id}(id=${u.id})}" method="post"
+                          style="display:inline" onsubmit="return confirm('¿Eliminar este usuario?')">
+                        <button type="submit" class="eliminar">Eliminar</button>
+                    </form>
+                    <span th:if="${u.username == usuarioActual}">(tú)</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

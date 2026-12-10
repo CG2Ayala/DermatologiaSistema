@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctores</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Doctores</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores.values()}" th:text="${e}"></li>
+    </ul>
+
+    <form th:action="@{/admin/doctores/guardar}" th:object="${doctor}" method="post" class="filtros">
+        <input type="hidden" th:field="*{id}">
+        <input type="text" th:field="*{nombre}" placeholder="Nombre del doctor" style="min-width:260px" required>
+        <label>Especialidad del doctor:</label>
+        <select name="especialidad.id" required>
+            <option value="">Selecciona una especialidad</option>
+            <option th:each="e : ${especialidades}" th:value="${e.id}" th:text="${e.nombre}"
+                    th:selected="${doctor.especialidad != null and doctor.especialidad.id == e.id}"></option>
+        </select>
+        <button type="submit" th:text="${doctor.id == null} ? 'Agregar' : 'Actualizar'">Agregar</button>
+        <a th:if="${doctor.id != null}" th:href="@{/admin/doctores}" class="boton secundario">Cancelar</a>
+    </form>
+
+    <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Especialidad</th><th>Acciones</th></tr></thead>
+        <tbody>
+            <tr th:each="d : ${lista}">
+                <td th:text="${d.id}"></td>
+                <td th:text="${d.nombre}"></td>
+                <td th:text="${d.especialidad.nombre}"></td>
+                <td>
+                    <a th:href="@{/admin/doctores(editar=${d.id})}">Editar</a>
+                    <form th:action="@{/admin/doctores/eliminar/{id}(id=${d.id})}" method="post"
+                          style="display:inline" onsubmit="return confirm('¿Eliminar este doctor?')">
+                        <button type="submit" class="eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(lista)}"><td colspan="4">No hay doctores.</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

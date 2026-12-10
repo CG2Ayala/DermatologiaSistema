@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Califica tu atención</title>
+    <style>
+        .estrellas { display: inline-flex; flex-direction: row-reverse; gap: 6px; margin: 10px 0 20px; }
+        .estrellas input { display: none; }
+        .estrellas label { font-size: 2.6em; color: #ccc; cursor: pointer; line-height: 1; }
+        .estrellas input:checked ~ label,
+        .estrellas label:hover,
+        .estrellas label:hover ~ label { color: #f5b301; }
+    </style>
+</head>
+<body>
+<div class="contenedor" style="max-width:560px">
+    <h1>¿Cómo fue tu atención?</h1>
+    <p>Tu consulta de <b th:text="${cita.servicio.nombre}"></b> con
+       <b th:text="${cita.doctor.nombre}"></b> el <span th:text="${cita.fecha}"></span>.</p>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/calificar/{t}(t=${cita.tokenCalificacion})}" method="post">
+        <div class="estrellas">
+            <input type="radio" id="e5" name="puntaje" value="5"><label for="e5" title="Excelente">★</label>
+            <input type="radio" id="e4" name="puntaje" value="4"><label for="e4" title="Muy buena">★</label>
+            <input type="radio" id="e3" name="puntaje" value="3"><label for="e3" title="Buena">★</label>
+            <input type="radio" id="e2" name="puntaje" value="2"><label for="e2" title="Regular">★</label>
+            <input type="radio" id="e1" name="puntaje" value="1"><label for="e1" title="Mala">★</label>
+        </div>
+
+        <label>Comentario (opcional):</label>
+        <textarea name="comentario" rows="3" maxlength="500" th:text="${comentario}"></textarea>
+
+        <button type="submit">Enviar calificación</button>
+    </form>
+</div>
+</body>
+</html>

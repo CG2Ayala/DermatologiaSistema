@@ -8,11 +8,18 @@
 </head>
 <body>
 <div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+
     <h1>Pacientes</h1>
     <p class="error" th:if="${error}" th:text="${error}"></p>
 
-    <a th:href="@{/pacientes/nuevo}" class="boton">+ Nuevo paciente</a>
-    <table border="1">
+    <form th:action="@{/pacientes}" method="get" class="filtros">
+        <input type="text" name="q" th:value="${q}" placeholder="Buscar por nombre o cédula" style="min-width:280px">
+        <button type="submit">Buscar</button>
+        <a th:href="@{/pacientes}" class="boton secundario">Limpiar</a>
+        <a th:href="@{/pacientes/nuevo}" class="boton">+ Nuevo paciente</a>
+    </form>
+        <table border="1">
         <thead>
             <tr>
                 <th>ID</th><th>Nombre</th><th>Cédula</th><th>Teléfono</th><th>Correo</th><th>Acciones</th>
@@ -27,6 +34,7 @@
                 <td th:text="${p.correo}"></td>
                 <td>
                     <a th:href="@{/pacientes/editar/{id}(id=${p.id})}">Editar</a>
+                    <a th:href="@{/historial/{id}(id=${p.id})}">Historial</a>
                     <form th:action="@{/pacientes/eliminar/{id}(id=${p.id})}" method="post" style="display:inline">
                         <button type="submit" class="eliminar">Eliminar</button>
                     </form>

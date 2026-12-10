@@ -15,12 +15,15 @@ public class SecurityConfig {
             throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/css/**").permitAll()
+                .requestMatchers("/login", "/css/**", "/error").permitAll()
+                .requestMatchers("/admin/**", "/reportes/**").hasRole("ADMIN")
+                .requestMatchers("/consultas/**", "/historial/**").hasAnyRole("ADMIN", "DOCTOR")
+                .requestMatchers("/login", "/css/**", "/error", "/calificar/**").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
                 .loginPage("/login")
-                .defaultSuccessUrl("/citas", true)
+                .defaultSuccessUrl("/", true)
                 .permitAll()
             )
             .logout(logout -> logout.logoutSuccessUrl("/login?logout"));

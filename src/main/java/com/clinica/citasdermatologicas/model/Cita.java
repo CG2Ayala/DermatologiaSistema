@@ -20,7 +20,9 @@ public class Cita {
     @ManyToOne(optional = false)
     @JoinColumn(name = "doctor_id")
     private Doctor doctor;
-    private String servicio;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "servicio_id")
+    private Servicio servicio;
     private LocalDate fecha;
     private LocalTime hora;
     private String estado;
@@ -41,11 +43,11 @@ public class Cita {
     public Doctor getDoctor() { return doctor; }
     public void setDoctor(Doctor doctor) { this.doctor = doctor; }
 
-    public String getServicio() {
+    public Servicio getServicio() {
         return servicio;
     }
 
-    public void setServicio(String servicio) {
+    public void setServicio(Servicio servicio) {
         this.servicio = servicio;
     }
 
@@ -72,4 +74,9 @@ public class Cita {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+
+        @Column(unique = true, length = 40)
+    private String tokenCalificacion;
+    public String getTokenCalificacion() { return tokenCalificacion; }
+    public void setTokenCalificacion(String tokenCalificacion) { this.tokenCalificacion = tokenCalificacion; }
 }

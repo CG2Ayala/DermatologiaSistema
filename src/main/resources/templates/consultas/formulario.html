@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Atención de la cita</h1>
+
+    <div class="tarjeta">
+        <p><b>Paciente:</b> <span th:text="${cita.paciente.nombre + ' (' + cita.paciente.cedula + ')'}"></span></p>
+        <p><b>Doctor:</b> <span th:text="${cita.doctor.nombre}"></span></p>
+        <p><b>Servicio:</b> <span th:text="${cita.servicio.nombre}"></span></p>
+        <p><b>Fecha y hora:</b> <span th:text="${cita.fecha + ' ' + cita.hora}"></span></p>
+    </div>
+
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores.values()}" th:text="${e}"></li>
+    </ul>
+
+    <form th:action="@{/consultas/guardar}" th:object="${consulta}" method="post">
+        <input type="hidden" name="citaId" th:value="${cita.id}">
+
+        <label>Motivo de consulta:</label>
+        <textarea th:field="*{motivo}" rows="2" required></textarea>
+
+        <label>Diagnóstico:</label>
+        <textarea th:field="*{diagnostico}" rows="3" required></textarea>
+
+        <label>Tratamiento:</label>
+        <textarea th:field="*{tratamiento}" rows="3"></textarea>
+
+        <label>Receta:</label>
+        <textarea th:field="*{receta}" rows="3"></textarea>
+
+        <button type="submit">Guardar consulta</button>
+        <a th:href="@{/citas}" class="boton secundario">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

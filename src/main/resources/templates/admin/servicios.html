@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Servicios</h1>
+
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores.values()}" th:text="${e}"></li>
+    </ul>
+
+    <form th:action="@{/admin/servicios/guardar}" th:object="${servicio}" method="post" class="filtros">
+        <input type="hidden" th:field="*{id}">
+        <input type="text" th:field="*{nombre}" placeholder="Nombre del servicio" style="min-width:240px" required>
+        <input type="number" th:field="*{precio}" placeholder="Precio ($)" step="0.01" min="0.01" required>
+        <input type="number" th:field="*{duracionMinutos}" placeholder="Duración (min)" min="10" max="240" required>
+        <button type="submit" th:text="${servicio.id == null} ? 'Agregar' : 'Actualizar'">Agregar</button>
+        <a th:if="${servicio.id != null}" th:href="@{/admin/servicios}" class="boton secundario">Cancelar</a>
+    </form>
+
+    <table>
+        <thead><tr><th>ID</th><th>Servicio</th><th>Precio</th><th>Duración</th><th>Acciones</th></tr></thead>
+        <tbody>
+            <tr th:each="s : ${lista}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.nombre}"></td>
+                <td th:text="'$' + ${#numbers.formatDecimal(s.precio, 1, 2)}"></td>
+                <td th:text="${s.duracionMinutos} + ' min'"></td>
+                <td>
+                    <a th:href="@{/admin/servicios(editar=${s.id})}">Editar</a>
+                    <form th:action="@{/admin/servicios/eliminar/{id}(id=${s.id})}" method="post"
+                          style="display:inline" onsubmit="return confirm('¿Eliminar este servicio?')">
+                        <button type="submit" class="eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(lista)}"><td colspan="5">No hay servicios.</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

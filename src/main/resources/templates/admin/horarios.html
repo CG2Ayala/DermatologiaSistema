@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios de doctores</title>
+</head>
+<body>
+<div class="contenedor">
+    <div th:replace="~{fragments/nav :: menu}"></div>
+    <h1>Horarios de doctores</h1>
+    <p>Cada doctor atiende por turnos de 30 minutos dentro de su horario. Usa <b>+ agregar</b> en un día vacío, o <b>Editar</b> en uno existente.</p>
+
+    <ul class="error" th:if="${errores != null}">
+        <li th:each="e : ${errores.values()}" th:text="${e}"></li>
+    </ul>
+
+    <form th:action="@{/admin/horarios/guardar}" th:object="${horario}" method="post" class="filtros">
+        <input type="hidden" th:field="*{id}">
+        <select name="doctor.id" required>
+            <option value="">Doctor</option>
+            <option th:each="d : ${doctores}" th:value="${d.id}" th:text="${d.nombre}"
+                    th:selected="${horario.doctor != null and horario.doctor.id == d.id}"></option>
+        </select>
+        <select name="diaSemana" required>
+            <option value="">Día</option>
+            <option th:each="d : ${dias}" th:value="${d.key}" th:text="${d.value}"
+                    th:selected="${horario.diaSemana != null and horario.diaSemana == d.key}"></option>
+        </select>
+        <label>Desde <input type="time" th:field="*{horaInicio}" required></label>
+        <label>Hasta <input type="time" th:field="*{horaFin}" required></label>
+        <button type="submit" th:text="${horario.id == null} ? 'Guardar horario' : 'Actualizar'">Guardar horario</button>
+        <a th:if="${horario.id != null or horario.doctor != null}" th:href="@{/admin/horarios}" class="boton secundario">Cancelar</a>
+    </form>
+
+    <table class="grilla">
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th th:each="dia : ${dias}" th:text="${dia.value}"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="d : ${doctores}">
+                <td><strong th:text="${d.nombre}"></strong><br>
+                    <small th:text="${d.especialidad.nombre}"></small></td>
+                <td th:each="dia : ${dias}" th:with="h=${grilla[d.id]?.get(dia.key)}">
+                    <div th:if="${h != null}" class="celda-horario">
+                        <strong th:text="${h.horaInicio} + ' - ' + ${h.horaFin}"></strong><br>
+                        <a th:href="@{/admin/horarios(editar=${h.id})}">Editar</a>
+                        <form th:action="@{/admin/horarios/eliminar/{id}(id=${h.id})}" method="post"
+                              style="display:inline" onsubmit="return confirm('¿Eliminar este horario?')">
+                            <button type="submit" class="eliminar mini">✕</button>
+                        </form>
+                    </div>
+                    <a th:if="${h == null}" class="libre"
+                       th:href="@{/admin/horarios(doctorId=${d.id},dia=${dia.key})}">+ agregar</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(doctores)}"><td colspan="8">No hay doctores registrados.</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
