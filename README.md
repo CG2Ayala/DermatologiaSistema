@@ -58,3 +58,5 @@ Usuario: `admin`
 Contraseña inicial: `Clinica2026!`
 
 Cambiar esta contraseña antes de cualquier uso real. La cuenta inicial se crea solamente si el usuario no existe.
+
+- **Calificación del servicio:** cada cita atendida genera un enlace único y público para que el paciente la califique de 1 a 5 estrellas con un comentario. El admin ve el puntaje promedio por doctor y por servicio en los reportes.

@@ -77,6 +77,11 @@ public class CitaController {
         if (cita.getEstado() == null || cita.getEstado().isBlank()) {
             cita.setEstado("Pendiente");
         }
+
+        if (cita.getTokenCalificacion() != null
+        && cita.getTokenCalificacion().isBlank()) {
+    cita.setTokenCalificacion(null);
+}
         citaService.guardarCita(cita);
         return "redirect:/citas";
     }

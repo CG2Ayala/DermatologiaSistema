@@ -29,7 +29,8 @@ public class ReporteService {
 
         public Fila(String nombre, long total, long atendidas, BigDecimal ingresos, Double promedio, long votos) {
             this.nombre = nombre; this.total = total; this.atendidas = atendidas;
-            this.ingresos = ingresos; this.promedio = promedio; this.votos = votos;
+            this.ingresos = ingresos; this.promedio = promedio;
+            this.votos = votos;
         }
         public String getNombre() { return nombre; }
         public long getTotal() { return total; }
@@ -76,7 +77,6 @@ public class ReporteService {
         return citas.stream().filter(c -> estado.equals(c.getEstado())).count();
     }
 
-    /** Ingresos = suma del precio de los servicios de las citas ATENDIDAS. */
     public BigDecimal ingresos(List<Cita> citas) {
         return citas.stream()
                 .filter(c -> "Atendida".equals(c.getEstado()))
@@ -87,6 +87,15 @@ public class ReporteService {
     public List<Fila> porDoctor(List<Cita> citas, List<Calificacion> califs) {
         return agrupar(citas, califs, c -> c.getDoctor().getNombre());
     }
+
+public List<Fila> porCalificacion(List<Cita> citas, List<Calificacion> califs) {
+    return porDoctor(citas, califs).stream().sorted(
+                Comparator.comparing(Fila::getPromedio,Comparator.nullsLast(Comparator.reverseOrder()))
+                    .thenComparing(Fila::getVotos, Comparator.reverseOrder())
+                    .thenComparing(Fila::getNombre)).toList();
+                }
+    
+
 
     public List<Fila> porServicio(List<Cita> citas, List<Calificacion> califs) {
         return agrupar(citas, califs, c -> c.getServicio().getNombre());

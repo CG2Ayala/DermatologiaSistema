@@ -29,6 +29,39 @@
         </div>
     </div>
 
+    <h2>Por calificación</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Posición</th>
+            <th>Doctor</th>
+            <th>Calificación promedio</th>
+            <th>Votos</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="f, estado : ${porCalificacion}">
+            <td th:text="${estado.count}"></td>
+            <td th:text="${f.nombre}"></td>
+
+            <td th:text="${f.promedio != null}
+                ? ${#numbers.formatDecimal(f.promedio, 1, 1)} + ' ★'
+                : 'Sin calificaciones'">
+            </td>
+
+            <td th:text="${f.votos}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(porCalificacion)}">
+            <td colspan="4">
+                Sin doctores calificados en el período.
+            </td>
+        </tr>
+    </tbody>
+</table>
+
     <h2>Por doctor</h2>
     <table>
         <thead><tr><th>Doctor</th><th>Citas</th><th>Atendidas</th><th>Ingresos</th><th>Satisfacción</th></tr></thead>
@@ -58,7 +91,7 @@
             <tr th:if="${#lists.isEmpty(porServicio)}"><td colspan="5">Sin citas en el período.</td></tr>
         </tbody>
     </table>
-
+    
     <h2>Comentarios recientes</h2>
     <div class="consulta" th:each="c : ${comentarios}">
         <h3 th:text="${c.puntaje} + ' ★ · ' + ${c.cita.doctor.nombre}"></h3>

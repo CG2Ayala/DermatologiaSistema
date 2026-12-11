@@ -47,6 +47,7 @@ public class ReporteController {
         model.addAttribute("canceladas", reporteService.contar(citas, "Cancelada"));
         model.addAttribute("ingresos", reporteService.ingresos(citas));
         model.addAttribute("porDoctor", reporteService.porDoctor(citas, califs));
+        model.addAttribute("porCalificacion", reporteService.porCalificacion(citas, califs));
         model.addAttribute("porServicio", reporteService.porServicio(citas, califs));
         model.addAttribute("promedio", reporteService.promedio(califs));
         model.addAttribute("votos", califs.size());

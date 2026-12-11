@@ -9,6 +9,7 @@ import java.time.LocalTime;
 @Table(name = "citas")
 public class Cita {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -42,6 +43,7 @@ public class Cita {
     public void setPaciente(Paciente paciente) { this.paciente = paciente; }
     public Doctor getDoctor() { return doctor; }
     public void setDoctor(Doctor doctor) { this.doctor = doctor; }
+    
 
     public Servicio getServicio() {
         return servicio;

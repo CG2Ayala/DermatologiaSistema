@@ -34,7 +34,7 @@
                 <td th:text="${p.correo}"></td>
                 <td>
                     <a th:href="@{/pacientes/editar/{id}(id=${p.id})}">Editar</a>
-                    <a th:href="@{/historial/{id}(id=${p.id})}">Historial</a>
+                    <a th:if="${puedeClinica}" th:href="@{/historial/{id}(id=${p.id})}">Historial</a>
                     <form th:action="@{/pacientes/eliminar/{id}(id=${p.id})}" method="post" style="display:inline">
                         <button type="submit" class="eliminar">Eliminar</button>
                     </form>
